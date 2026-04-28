@@ -1,0 +1,137 @@
+<div class="admin-page-wrapper">
+
+  <div *ngIf="!isAdminLoggedIn" class="login-overlay">
+    <div class="login-card">
+      <div class="logo-area">🎤</div>
+      <h2>Karaoke Oylama</h2>
+      <h3>Yönetici Girişi</h3>
+      <input type="password" #pass class="form-input" placeholder="Admin Şifresi" (keyup.enter)="login(pass.value)">
+      <button (click)="login(pass.value)" class="btn btn-add btn-block">Güvenli Giriş Yap</button>
+      <p class="error-msg" *ngIf="message">{{ message }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="isAdminLoggedIn" class="admin-container">
+
+    <header class="admin-header">
+      <h1>Yönetim Paneli</h1>
+      <div class="header-actions">
+        <p *ngIf="message" class="system-message">{{ message }}</p>
+        <span class="admin-badge">Admin</span>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+
+      <div class="left-column">
+
+        <div class="dashboard-card add-competitor-card">
+          <h3>➕ Yeni Yarışmacı Ekle</h3>
+          <div class="form-grid">
+            <input type="text" [(ngModel)]="newCompetitor.fullName" placeholder="Ad Soyad" class="form-input">
+
+            <div class="file-upload-group">
+              <label for="file-upload" class="custom-file-upload">🖼️ Resim Seç</label>
+              <input id="file-upload" type="file" (change)="onFileSelected($event)" accept="image/png, image/jpeg">
+              <span class="file-name" *ngIf="selectedFile">{{ selectedFile.name }}</span>
+            </div>
+
+            <input type="number" [(ngModel)]="newCompetitor.performanceOrder" placeholder="Sıra" class="form-input short-input">
+            <button class="btn btn-add" (click)="addNewCompetitor()">Kaydet</button>
+          </div>
+        </div>
+
+        <div class="dashboard-card qr-card-section">
+          <h3>📱 Oylama Karekodları</h3>
+          <div class="qr-flex">
+            <div class="qr-item audience-qr">
+              <h4>İzleyici</h4>
+              <img [src]="'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + audienceVotingUrl" alt="İzleyici QR">
+              <button class="btn btn-magnify" (click)="magnifyQr('İzleyici Oylaması QR', audienceVotingUrl)">🔍 Tam Ekran Büyüt</button>
+            </div>
+            <div class="qr-item jury-qr">
+              <h4>Jüri</h4>
+              <img [src]="'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + juryVotingUrl" alt="Jüri QR">
+              <button class="btn btn-magnify" (click)="magnifyQr('Jüri Girişi QR', juryVotingUrl)">🔍 Tam Ekran Büyüt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-column dashboard-card list-results-card">
+        <div class="dashboard-split">
+
+          <div class="list-section">
+            <h3>👥 Yarışmacı Listesi</h3>
+            <div class="table-wrapper">
+              <table class="competitor-table">
+                <thead>
+                  <tr>
+                    <th>Sıra</th>
+                    <th>İsim</th>
+                    <th>Durum</th>
+                    <th>İşlemler</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let c of competitors" [class.active-row]="c.isActive">
+                    <td>{{ c.performanceOrder }}</td>
+                    <td><strong>{{ c.fullName }}</strong></td>
+                    <td>
+                      <span *ngIf="c.isActive" class="status-badge active">Oylamada</span>
+                      <span *ngIf="!c.isActive" class="status-badge waiting">Bekliyor</span>
+                    </td>
+                    <td class="action-buttons">
+                      <button *ngIf="!c.isActive" (click)="activate(c.id)" class="btn-icon btn-activate" title="Oylamayı Başlat">▶️</button>
+                      <button (click)="showResults(c.id)" class="btn-icon btn-result" title="Sonucu Gör">📊</button>
+                      <button (click)="deleteCompetitor(c.id, c.fullName)" class="btn-icon btn-delete" title="Sil">🗑️</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="result-section" *ngIf="selectedResult">
+            <h3>🏆 Canlı Sonuç</h3>
+            <div class="score-card">
+              <h4>{{ selectedResult.fullName }}</h4>
+              <div class="final-score">
+                <span class="value">{{ selectedResult.finalScore }}</span>
+                <span class="label">FİNAL PUANI</span>
+              </div>
+              <div class="score-details-grid">
+                <div class="detail-box jury">
+                  <span class="detail-label">Jüri (%30)</span>
+                  <span class="detail-value">{{ selectedResult.juryAverage }}</span>
+                </div>
+                <div class="detail-box audience">
+                  <span class="detail-label">Seyirci (%70)</span>
+                  <span class="detail-value">{{ selectedResult.audienceAverage }}</span>
+                </div>
+              </div>
+              <p class="total-votes">Kullanılan Oy: {{ selectedResult.totalVotes }}</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <div class="dashboard-card location-card" style="margin-bottom: 20px; text-align: center; border-left: 5px solid #ff9800;">
+      <h3>📍 Oylama Alanını Belirle</h3>
+      <p>Oylamayı sadece bu amfideki kişilere açmak için sahnenin ortasına geçip aşağıdaki butona basın.</p>
+      <button class="btn" style="background-color: #ff9800; color: white;" (click)="setCenterLocation()">
+        Şu Anki Konumumu Merkez Yap
+      </button>
+    </div>
+  </div> <div *ngIf="magnifiedQr" class="magnifier-overlay" (click)="closeMagnifier()">
+    <div class="magnifier-content" (click)="$event.stopPropagation()">
+      <h2>{{ magnifiedQr.title }}</h2>
+      <p>Salondaki herkes telefon kamerasıyla okutabilir.</p>
+      <img [src]="magnifiedQr.url" alt="Büyütülmüş QR Kod">
+      <button class="btn-close-magnifier" (click)="closeMagnifier()">✖ Kapat</button>
+    </div>
+  </div>
+
+</div>

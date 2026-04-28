@@ -1,0 +1,39 @@
+<div class="vote-container">
+
+  <div *ngIf="!isInAllowedLocation" class="message-box location-warning">
+    <div style="font-size: 40px; margin-bottom: 10px;">📍</div>
+    <h3>{{ locationMessage }}</h3>
+  </div>
+
+  <div *ngIf="isInAllowedLocation">
+
+    <div *ngIf="activeCompetitor" class="competitor-card">
+      <h2>🎤 Şu An Sahnede:</h2>
+
+      <div class="image-wrapper" *ngIf="activeCompetitor.imageUrl">
+        <img [src]="activeCompetitor.imageUrl" alt="{{ activeCompetitor.fullName }}">
+      </div>
+
+      <h3 class="competitor-name">{{ activeCompetitor.fullName }}</h3>
+      <p>Performansı nasıl buldunuz? Puan verin!</p>
+
+      <div class="score-grid">
+        <button *ngFor="let score of scores"
+                class="score-btn"
+                [disabled]="isVoting"
+                [class.disabled-btn]="isVoting"
+                (click)="vote(score)">
+          {{ score }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="message && !activeCompetitor"
+         class="message-box"
+         [ngClass]="{'error-box': message.includes('hata') || message.includes('zaten')}">
+      <h3>{{ message }}</h3>
+    </div>
+
+  </div>
+
+</div>

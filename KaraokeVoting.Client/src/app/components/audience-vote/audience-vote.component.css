@@ -1,0 +1,86 @@
+.vote-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+.competitor-card {
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.image-wrapper img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 4px solid #4CAF50;
+}
+
+.competitor-name {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.score-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 15px 0;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+  .score-btn:hover {
+    background-color: #45a049;
+  }
+
+  .score-btn:active {
+    transform: scale(0.95);
+  }
+
+.message-box {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 8px;
+  border: 1px solid #c8e6c9;
+}
+/* Konum uyarı kutusunun tasarımı */
+.location-warning {
+  background-color: #fff3e0;
+  color: #e65100;
+  border: 2px dashed #ffb74d;
+}
+
+/* Oya tıklandığı an kilitlenen butonun tasarımı */
+.disabled-btn {
+  background-color: #cccccc !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  opacity: 0.7;
+}
+
+/* Kırmızı hata kutusu (Daha önce jüri tarafına eklemişsek aynısıdır) */
+.error-box {
+  background-color: #ffebee !important;
+  color: #c62828 !important;
+  border: 1px solid #ffcdd2 !important;
+}

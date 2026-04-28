@@ -1,0 +1,6 @@
+@KaraokeVoting.Api_HostAddress = http://localhost:5118
+
+GET {{KaraokeVoting.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

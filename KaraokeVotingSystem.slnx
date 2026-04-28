@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="KaraokeVoting.Api/KaraokeVoting.Api.csproj" />
+  <Project Path="KaraokeVoting.Client/KaraokeVoting.Client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="KaraokeVoting.Tests/KaraokeVoting.Tests.csproj" />
+</Solution>
